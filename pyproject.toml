@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pdf2txtmd"
+version = "0.1.0"
+description = "Deterministic PDF to TXT and Markdown converter"
+requires-python = ">=3.10"
+dependencies = [
+  "PyMuPDF>=1.23",
+  "ocrmypdf>=16.0",
+]
+
+[project.scripts]
+pdf2txtmd = "cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+py-modules = ["cli", "converter", "extractor", "formatter", "writer", "ocr"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

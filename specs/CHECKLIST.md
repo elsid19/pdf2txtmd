@@ -1,0 +1,28 @@
+# Implementation Checklist (from ACCEPTANCE.md)
+
+- [x] CLI command shape: `pdf2txtmd convert <input_path> --out <output_dir> [options]`
+- [x] Inputs: single PDF and directory
+- [x] Directory behavior: non-recursive by default, recursive only with `--recursive`
+- [x] No PDFs found returns exit code `2`
+- [x] Required option: `--out`
+- [x] Options implemented: `--recursive --txt --md --ocr --pages --overwrite --verbose`
+- [x] Defaults: TXT on, MD on, OCR off, recursive off, overwrite off
+- [x] Output names preserve base filename (`example.pdf` -> `example.txt` / `example.md`)
+- [x] Output directory is created if missing
+- [x] TXT output UTF-8 with `\n` line endings and trailing whitespace removed
+- [x] TXT page separator is `----- PAGE BREAK -----`
+- [x] Markdown output UTF-8 and page separator `---`
+- [x] Markdown bullet normalization (`•`, `–`, `—`, `*` -> `-`)
+- [x] Markdown heading heuristic implemented (line <= 80, no trailing `.`, followed by blank line)
+- [x] Primary extraction uses PyMuPDF (`fitz`)
+- [x] Image-only threshold: extracted characters `< 200`
+- [x] If image-only and `--ocr` not set: exit code `3` and required message text
+- [x] If image-only and `--ocr` set: OCR path via OCRmyPDF wrapper
+- [x] If output exists and no `--overwrite`: exit code `2` and required message text
+- [x] Exit codes mapped: `0` success, `1` internal error, `2` invalid input/conflict, `3` extraction failure
+- [x] Default logging prints only errors
+- [x] Verbose logging prints file path, page count, method, output paths, status
+- [x] Test fixtures created in `tests/fixtures/`: `text.pdf`, `scan.pdf`, `multipage.pdf` (generated deterministically in test setup)
+- [x] Tests cover known phrase, separator counts, OCR-required failure path, OCR-enabled path, overwrite, recursion, no-PDF case
+- [ ] `pip install -e .` fully verified in this environment (blocked by offline package index access)
+- [ ] `pytest` fully executed in this environment (blocked by missing installable dependencies offline)
